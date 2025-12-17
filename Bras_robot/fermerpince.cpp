@@ -1,0 +1,16 @@
+#include "fermerpince.h"
+
+FermerPince::FermerPince() {
+
+}
+
+void FermerPince::executer(ContexteRobot& ctx) {
+ctx.ouvrirPince();
+afficherNom();
+}
+
+
+void FermerPince::afficherNom() const  {
+std::cout << "Action: FermerPince "<< std::endl;
+}
+
