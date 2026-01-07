@@ -1,4 +1,6 @@
-DEPLACER 110 0 0
-FERMER_PINCE
+DEPLACER 10 0 0
 OUVRIR_PINCE
-Rotation_angle 5
+Rotation_angle 90
+FERMER_PINCE
+Rotation_angle -45
+DEPLACER 0 0 -20
