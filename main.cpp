@@ -1,77 +1,52 @@
 #include <iostream>
-
-using namespace std;
-#include <iostream>
+#include <fstream>
 #include <string>
-using namespace std;
+#include "contexterobot.h"
+#include "sequenceactions.h"
+#include "deplacer.h"
+#include "fermerpince.h"
+#include "ouvrirpince.h"
+#include "rotation_angle.h"
 
-class Materiel {
-protected:
-string reference;
+int main() {
 
-public:
-Materiel(string ref) : reference(ref) {}
-virtual ~Materiel() = default;
+std::ifstream fichier("data/plan.txt");
+if (!fichier.is_open()){
 
-virtual void afficher() const {
-cout << "Référence : " << reference << endl;
-}
-virtual void Etat() const {
-cout << "etat du materiel bon\n" ;
-}
-
-};
-class Ordinateur : public Materiel {
-private:
-string processeur;
-public:
-
-Ordinateur(string ref, string cpu)
-: Materiel(ref), processeur(cpu) {}
-
-int modele_processeur;
-Ordinateur(string ref, int cpu)
-: Materiel(ref), modele_processeur(cpu) {}
-
-void afficher() const override {
-cout << "Ordinateur - Réf :" << reference
-<< " | CPU :"  << processeur << endl;
+    std::cerr << "erreur : impossible d'ouvrire plan.txt" << std::endl;
+    return 1;
 }
 
-void Etat() const override  {
-cout << "etat de l'ordinateur bon\n";;
+SequenceActions plan;
+std::string commande;
+while (fichier >> commande){
+    if (commande == "DEPLACER"){
+        double dx, dy, dz;
+        fichier >> dx >> dy >> dz;
+        plan.ajouter(new deplacer(dx, dy,dz ));
+    }
+    else if (commande == "OUVRIR_PINCE") {
+        plan.ajouter(new OUVRIRPINCE());
+    }
+    //partie a completer
+    else if (commande == "FERMER_PINCE") {
+        plan.ajouter(new FermerPince());
+     }
+    else if (commande == "Rotation_angle") {
+        int angle;
+        fichier >> angle;
+        plan.ajouter(new Rotation_angle(angle));
+    } else{
+        std::cerr << "commande inconnue : " << commande <<std::endl;
+    }
 }
+    ContexteRobot ctx(0, 0, 100, true);
 
-};
+      plan.executer(ctx);
+      ctx.afficherPosition();
+      plan.nettoyer();
 
-class Serveur : public Materiel {
-private:
-int nombre_processeur;
-public:
-Serveur(string ref, int nbr_cpu)
-: Materiel(ref), nombre_processeur(nbr_cpu) {}
+    return 0;
+   
 
-void Etat() const override  {
-cout << "etat du serveur bon\n";;
-}
-
-};
-
-
-int main()
-{
-    int n = 3;
-
-      Materiel** tab = new Materiel*[n];
-
-
-      tab[0] = new Ordinateur("PC101", "i7");
-      tab[1] = new Serveur("SRV55", 4);
-      tab[2] = new Ordinateur("PC202", "i6");
-
-      for (int i = 0; i < n; i++)
-      {
-          tab[i]->afficher();
-          cout << endl;
-       }
 }

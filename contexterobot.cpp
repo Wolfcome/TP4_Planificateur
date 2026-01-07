@@ -20,6 +20,7 @@ ContexteRobot::ContexteRobot(double p_x, double p_y, double p_z, bool p_pince_ou
 double ContexteRobot::getX() { return m_x; }
 double ContexteRobot::getY() { return m_y; }
 double ContexteRobot::getZ() { return m_z; }
+int ContexteRobot::getAngle() { return angle; }
 bool   ContexteRobot::PinceEstOuverte() { return m_pince_ouverte; }
 
 // Actions
@@ -48,8 +49,14 @@ void ContexteRobot::fermerPince() {
     }
 }
 
+void ContexteRobot::Rotation_angle(int un_angle) {
+        angle = angle + un_angle;
+}
+
 // Affichage
 void ContexteRobot::afficherPosition() {
     std::cout << "Position : (" << m_x << ", " << m_y << ", " << m_z << ")";
     std::cout << " | Pince " << (m_pince_ouverte ? "ouverte" : "fermée") << std::endl;
+    std::cout << "angle vaut"  << angle << std::endl;
 }
+

@@ -1,9 +1,8 @@
 #ifndef ACTIONROBOT_H
 #define ACTIONROBOT_H
 
-#include "actionrobot.h"
-
-
+#include <iostream>
+#include "contexterobot.h"
 class ActionRobot {
 public:
     virtual ~ActionRobot() = default;

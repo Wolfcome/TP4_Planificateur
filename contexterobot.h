@@ -5,7 +5,7 @@ class ContexteRobot {
 private:
     double m_x, m_y, m_z;
     bool m_pince_ouverte;
-
+    int angle =1;
 public:
     // Constructeur
     ContexteRobot(double p_x, double p_y, double p_z, bool p_pince_ouverte);
@@ -14,13 +14,14 @@ public:
     double getX();
     double getY();
     double getZ();
+    int getAngle();
     bool PinceEstOuverte();
 
     // Actions
     void deplacerVers(double p_x, double p_y, double p_z);
     void ouvrirPince();
     void fermerPince();
-
+    void Rotation_angle(int un_angle);
     // Affichage
     void afficherPosition();
 };
